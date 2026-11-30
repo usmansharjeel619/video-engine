@@ -460,6 +460,26 @@
     "stableIds": true,
     "batches": [
       {
+        "batch": "YourRAGE #550 (07:15:00\u201307:30:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/yourrage-gta6-auto-550",
+        "manifest": "manifests/yourrage-gta6-auto-550.json"
+      },
+      {
+        "batch": "YourRAGE #549 (07:00:00\u201307:15:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/yourrage-gta6-auto-549",
+        "manifest": "manifests/yourrage-gta6-auto-549.json"
+      },
+      {
+        "batch": "YourRAGE #547 (06:30:00\u201306:45:00, 2 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/yourrage-gta6-auto-547",
+        "manifest": "manifests/yourrage-gta6-auto-547.json"
+      },
+      {
+        "batch": "YourRAGE #544 (05:45:00\u201306:00:00, 2 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/yourrage-gta6-auto-544",
+        "manifest": "manifests/yourrage-gta6-auto-544.json"
+      },
+      {
         "batch": "YourRAGE #543 (05:45:00\u201305:56:07, 2 clips)",
         "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/yourrage-gta6-auto-543",
         "manifest": "manifests/yourrage-gta6-auto-543.json"
