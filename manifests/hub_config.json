@@ -5,6 +5,16 @@
     "stableIds": true,
     "batches": [
       {
+        "batch": "Swagg #684 (05:00:00\u201305:15:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/swagg-gta6-auto-684",
+        "manifest": "manifests/swagg-gta6-auto-684.json"
+      },
+      {
+        "batch": "Swagg #682 (04:45:00\u201305:00:00, 2 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/swagg-gta6-auto-682",
+        "manifest": "manifests/swagg-gta6-auto-682.json"
+      },
+      {
         "batch": "Swagg #679 (04:30:00\u201304:45:00, 1 clips)",
         "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/swagg-gta6-auto-679",
         "manifest": "manifests/swagg-gta6-auto-679.json"
@@ -564,6 +574,16 @@
     "subtitle": "Twitch yourragegaming \u00b7 High-Hook Clips",
     "stableIds": true,
     "batches": [
+      {
+        "batch": "YourRAGE #700 (02:45:00\u201302:54:11, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/yourrage-gta6-auto-700",
+        "manifest": "manifests/yourrage-gta6-auto-700.json"
+      },
+      {
+        "batch": "YourRAGE #687 (00:45:00\u201301:00:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/yourrage-gta6-auto-687",
+        "manifest": "manifests/yourrage-gta6-auto-687.json"
+      },
       {
         "batch": "YourRAGE #603 (07:45:00\u201308:00:00, 1 clips)",
         "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/yourrage-gta6-auto-603",
