@@ -5,6 +5,26 @@
     "stableIds": true,
     "batches": [
       {
+        "batch": "Swagg #679 (04:30:00\u201304:45:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/swagg-gta6-auto-679",
+        "manifest": "manifests/swagg-gta6-auto-679.json"
+      },
+      {
+        "batch": "Swagg #676 (04:00:00\u201304:15:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/swagg-gta6-auto-676",
+        "manifest": "manifests/swagg-gta6-auto-676.json"
+      },
+      {
+        "batch": "Swagg #666 (01:45:00\u201302:00:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/swagg-gta6-auto-666",
+        "manifest": "manifests/swagg-gta6-auto-666.json"
+      },
+      {
+        "batch": "Swagg #665 (01:30:00\u201301:45:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/swagg-gta6-auto-665",
+        "manifest": "manifests/swagg-gta6-auto-665.json"
+      },
+      {
         "batch": "Swagg #591 (01:15:00\u201301:30:00, 2 clips)",
         "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/swagg-gta6-auto-591",
         "manifest": "manifests/swagg-gta6-auto-591.json"
@@ -21,6 +41,31 @@
     "subtitle": "Twitch Agent00 \u00b7 High-Hook GTA 6 Clips",
     "stableIds": true,
     "batches": [
+      {
+        "batch": "Agent00 #667 (05:30:00\u201305:44:48, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/agent00-gta6-auto-667",
+        "manifest": "manifests/agent00-gta6-auto-667.json"
+      },
+      {
+        "batch": "Agent00 #664 (05:15:00\u201305:30:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/agent00-gta6-auto-664",
+        "manifest": "manifests/agent00-gta6-auto-664.json"
+      },
+      {
+        "batch": "Agent00 #662 (05:00:00\u201305:15:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/agent00-gta6-auto-662",
+        "manifest": "manifests/agent00-gta6-auto-662.json"
+      },
+      {
+        "batch": "Agent00 #660 (04:45:00\u201305:00:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/agent00-gta6-auto-660",
+        "manifest": "manifests/agent00-gta6-auto-660.json"
+      },
+      {
+        "batch": "Agent00 #658 (04:30:00\u201304:45:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/agent00-gta6-auto-658",
+        "manifest": "manifests/agent00-gta6-auto-658.json"
+      },
       {
         "batch": "Agent00 #652 (03:45:00\u201304:00:00, 1 clips)",
         "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/agent00-gta6-auto-652",
