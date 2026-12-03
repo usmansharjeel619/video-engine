@@ -174,6 +174,31 @@
     "stableIds": true,
     "batches": [
       {
+        "batch": "CaseOh #786 (01:30:00\u201301:45:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/caseoh-viral-auto-786",
+        "manifest": "manifests/caseoh-viral-auto-786.json"
+      },
+      {
+        "batch": "CaseOh #784 (01:15:00\u201301:30:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/caseoh-viral-auto-784",
+        "manifest": "manifests/caseoh-viral-auto-784.json"
+      },
+      {
+        "batch": "CaseOh #782 (01:00:00\u201301:15:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/caseoh-viral-auto-782",
+        "manifest": "manifests/caseoh-viral-auto-782.json"
+      },
+      {
+        "batch": "CaseOh #780 (00:45:00\u201301:00:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/caseoh-viral-auto-780",
+        "manifest": "manifests/caseoh-viral-auto-780.json"
+      },
+      {
+        "batch": "CaseOh #778 (00:30:00\u201300:45:00, 2 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/caseoh-viral-auto-778",
+        "manifest": "manifests/caseoh-viral-auto-778.json"
+      },
+      {
         "batch": "CaseOh #732 (03:30:00\u201303:45:00, 1 clip)",
         "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/caseoh-viral-auto-732",
         "manifest": "manifests/caseoh-viral-auto-732.json"
@@ -599,6 +624,21 @@
     "subtitle": "Twitch yourragegaming \u00b7 High-Hook Clips",
     "stableIds": true,
     "batches": [
+      {
+        "batch": "YourRAGE #783 (05:45:00\u201306:00:00, 2 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/yourrage-gta6-auto-783",
+        "manifest": "manifests/yourrage-gta6-auto-783.json"
+      },
+      {
+        "batch": "YourRAGE #777 (05:00:00\u201305:15:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/yourrage-gta6-auto-777",
+        "manifest": "manifests/yourrage-gta6-auto-777.json"
+      },
+      {
+        "batch": "YourRAGE #775 (04:45:00\u201305:00:00, 2 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/yourrage-gta6-auto-775",
+        "manifest": "manifests/yourrage-gta6-auto-775.json"
+      },
       {
         "batch": "YourRAGE #702 (03:00:00\u201303:15:00, 1 clips)",
         "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/yourrage-gta6-auto-702",
