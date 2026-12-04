@@ -224,6 +224,21 @@
     "stableIds": true,
     "batches": [
       {
+        "batch": "CaseOh #854 (02:30:00–02:45:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/caseoh-viral-auto-854",
+        "manifest": "manifests/caseoh-viral-auto-854.json"
+      },
+      {
+        "batch": "CaseOh #847 (00:45:00–01:00:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/caseoh-viral-auto-847",
+        "manifest": "manifests/caseoh-viral-auto-847.json"
+      },
+      {
+        "batch": "CaseOh #846 (00:30:00–00:45:00, 2 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/caseoh-viral-auto-846",
+        "manifest": "manifests/caseoh-viral-auto-846.json"
+      },
+      {
         "batch": "CaseOh #799 (03:15:00–03:30:00, 2 clips)",
         "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/caseoh-viral-auto-799",
         "manifest": "manifests/caseoh-viral-auto-799.json"
