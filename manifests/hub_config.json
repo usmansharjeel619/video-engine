@@ -5,6 +5,21 @@
     "stableIds": true,
     "batches": [
       {
+        "batch": "Swagg #835 (03:15:00–03:30:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/swagg-gta6-auto-835",
+        "manifest": "manifests/swagg-gta6-auto-835.json"
+      },
+      {
+        "batch": "Swagg #833 (03:00:00–03:15:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/swagg-gta6-auto-833",
+        "manifest": "manifests/swagg-gta6-auto-833.json"
+      },
+      {
+        "batch": "Swagg #829 (02:45:00–03:00:00, 2 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/swagg-gta6-auto-829",
+        "manifest": "manifests/swagg-gta6-auto-829.json"
+      },
+      {
         "batch": "Swagg #814 (01:15:00–01:30:00, 2 clips)",
         "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/swagg-gta6-auto-814",
         "manifest": "manifests/swagg-gta6-auto-814.json"
@@ -61,6 +76,11 @@
     "subtitle": "Twitch Agent00 · High-Hook GTA 6 Clips",
     "stableIds": true,
     "batches": [
+      {
+        "batch": "Agent00 #830 (04:00:00–04:15:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/agent00-gta6-auto-830",
+        "manifest": "manifests/agent00-gta6-auto-830.json"
+      },
       {
         "batch": "Agent00 #813 (01:30:00–01:45:00, 1 clips)",
         "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/agent00-gta6-auto-813",
