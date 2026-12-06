@@ -102,6 +102,26 @@
     "stableIds": true,
     "batches": [
       {
+        "batch": "Agent00 #911 (07:30:00–07:45:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/agent00-gta6-auto-911",
+        "manifest": "manifests/agent00-gta6-auto-911.json"
+      },
+      {
+        "batch": "Agent00 #896 (02:45:00–03:00:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/agent00-gta6-auto-896",
+        "manifest": "manifests/agent00-gta6-auto-896.json"
+      },
+      {
+        "batch": "Agent00 #893 (02:00:00–02:15:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/agent00-gta6-auto-893",
+        "manifest": "manifests/agent00-gta6-auto-893.json"
+      },
+      {
+        "batch": "Agent00 #892 (01:45:00–02:00:00, 2 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/agent00-gta6-auto-892",
+        "manifest": "manifests/agent00-gta6-auto-892.json"
+      },
+      {
         "batch": "Agent00 #830 (04:00:00–04:15:00, 1 clips)",
         "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/agent00-gta6-auto-830",
         "manifest": "manifests/agent00-gta6-auto-830.json"
@@ -248,6 +268,11 @@
     "subtitle": "Twitch CaseOh · Split-Screen Facecam + Gameplay · Ultra Hooks",
     "stableIds": true,
     "batches": [
+      {
+        "batch": "CaseOh #907 (03:15:00–03:30:00, 1 clips)",
+        "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/caseoh-viral-auto-907",
+        "manifest": "manifests/caseoh-viral-auto-907.json"
+      },
       {
         "batch": "CaseOh #854 (02:30:00–02:45:00, 1 clips)",
         "baseUrl": "https://github.com/usmansharjeel619/video-engine/releases/download/caseoh-viral-auto-854",
