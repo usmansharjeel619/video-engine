@@ -11,8 +11,10 @@ discovers connected TikTok / Instagram / YouTube channels, respects Buffer Free'
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -64,6 +66,16 @@ def _api_key() -> str:
     return key
 
 
+class BufferRateLimitError(RuntimeError):
+    def __init__(self, reset_epoch: int, message: str) -> None:
+        super().__init__(message)
+        self.reset_epoch = reset_epoch
+
+
+def _key_fingerprint(api_key: str) -> str:
+    return hashlib.sha256(api_key.encode("utf-8")).hexdigest()[:12]
+
+
 def _gql(
     session: requests.Session,
     api_key: str,
@@ -82,6 +94,19 @@ def _gql(
         json=payload,
         timeout=45,
     )
+    if resp.status_code == 429:
+        now_ep = int(time.time())
+        try:
+            reset_ep = int(resp.headers.get("x-ratelimit-reset") or 0)
+        except ValueError:
+            reset_ep = 0
+        if reset_ep <= now_ep:
+            try:
+                retry_s = int(resp.headers.get("Retry-After") or 3600)
+            except ValueError:
+                retry_s = 3600
+            reset_ep = now_ep + max(60, retry_s)
+        raise BufferRateLimitError(reset_ep, f"Buffer 429 Too Many Requests (resets at {reset_ep}): {resp.text[:250]}")
     resp.raise_for_status()
     data = resp.json()
     if data.get("errors"):
@@ -262,6 +287,8 @@ def _fetch_live_scheduled_by_provider(
                 q,
                 {"input": {"organizationId": str(org_id), "filter": {"status": ["scheduled"], "channelIds": [str(ch_id)]}}},
             )
+        except BufferRateLimitError:
+            raise
         except Exception:
             continue
         for edge in data.get("posts", {}).get("edges", []):
@@ -277,6 +304,30 @@ def _fetch_live_scheduled_by_provider(
     return out
 
 
+def _get_channels_cached(
+    session: requests.Session,
+    api_key: str,
+    state: dict[str, Any],
+    ttl_seconds: int = 86400,
+) -> list[dict[str, Any]]:
+    fp = _key_fingerprint(api_key)
+    if state.get("key_fp") != fp:
+        state["key_fp"] = fp
+        state.pop("rate_limited_until", None)
+        state.pop("cached_channels", None)
+        state.pop("cached_channels_at", None)
+    now_ep = int(time.time())
+    cached = state.get("cached_channels")
+    cached_at = int(state.get("cached_channels_at") or 0)
+    if isinstance(cached, list) and cached and (now_ep - cached_at) < ttl_seconds:
+        return cached
+    channels = fetch_buffer_channels(session, api_key)
+    state["cached_channels"] = channels
+    state["cached_channels_at"] = now_ep
+    _save_state(state)
+    return channels
+
+
 def publish_to_buffer(
     manifest_items: list[tuple[str, dict[str, Any], str]],
     max_queue_per_channel: int = DEFAULT_MAX_QUEUE,
@@ -287,15 +338,57 @@ def publish_to_buffer(
 ) -> dict[str, Any]:
     """Schedule clip entries [(batch_key, item, public_mp4_url)] across connected Buffer channels."""
     api_key = _api_key()
+    state = _load_state()
+    fp = _key_fingerprint(api_key)
+    now_ep = int(time.time())
+    now_utc = datetime.now(timezone.utc)
+
+    # Clear old rate-limit lock automatically if API key changed
+    if state.get("key_fp") == fp and int(state.get("rate_limited_until") or 0) > now_ep:
+        until_iso = datetime.fromtimestamp(int(state["rate_limited_until"]), tz=timezone.utc).isoformat()
+        print(f"[Buffer] Skipping run: rate limited until {until_iso}")
+        return {"ok": False, "rate_limited_until": until_iso, "scheduled_count": 0, "posts": []}
+
+    # Local fast-path: if cached channels exist and all show >= max_queue future slots in state, avoid polling GraphQL
+    if (
+        max_queue_per_channel > 0
+        and state.get("key_fp") == fp
+        and isinstance(state.get("cached_channels"), list)
+        and state["cached_channels"]
+    ):
+        local_future: dict[str, int] = {}
+        for _, rec in state.get("scheduled", {}).items():
+            p = rec.get("provider")
+            raw_d = str(rec.get("dueAt") or "")
+            if not p or not raw_d:
+                continue
+            try:
+                if datetime.fromisoformat(raw_d.replace("Z", "+00:00")).astimezone(timezone.utc) > now_utc:
+                    local_future[p] = local_future.get(p, 0) + 1
+            except ValueError:
+                continue
+        cached_provs = [
+            c.get("provider") for c in state["cached_channels"] if c.get("provider") in ("tiktok", "instagram", "youtube")
+        ]
+        if cached_provs and all(local_future.get(p, 0) >= max_queue_per_channel for p in cached_provs):
+            return {"ok": True, "channels": cached_provs, "scheduled_count": 0, "skipped_full_local": True, "posts": []}
+
     session = requests.Session()
-    channels = fetch_buffer_channels(session, api_key)
+    try:
+        channels = _get_channels_cached(session, api_key, state)
+        live_scheduled = _fetch_live_scheduled_by_provider(session, api_key, channels)
+    except BufferRateLimitError as exc:
+        state["key_fp"] = fp
+        state["rate_limited_until"] = exc.reset_epoch
+        _save_state(state)
+        until_iso = datetime.fromtimestamp(exc.reset_epoch, tz=timezone.utc).isoformat()
+        print(f"[Buffer] Rate limit hit; cooling down until {until_iso}")
+        return {"ok": False, "rate_limited_until": until_iso, "scheduled_count": 0, "posts": []}
+
     by_provider = {
         ch["provider"]: ch for ch in channels if ch.get("provider") in ("tiktok", "instagram", "youtube")
     }
-    state = _load_state()
     sc_dupes, sc_times_by_prov = _load_socialclaw_context() if skip_socialclaw_dupes else (set(), {})
-    live_scheduled = _fetch_live_scheduled_by_provider(session, api_key, channels)
-    now_utc = datetime.now(timezone.utc)
 
     # Track active future scheduled timestamps per provider from Buffer live queue + local state
     future_by_prov: dict[str, list[datetime]] = {p: list(dts) for p, dts in live_scheduled.items()}
@@ -352,6 +445,15 @@ def publish_to_buffer(
 
             try:
                 created = _create_buffer_post(session, api_key, post_input)
+            except BufferRateLimitError as exc:
+                state["key_fp"] = fp
+                state["rate_limited_until"] = exc.reset_epoch
+                _save_state(state)
+                until_iso = datetime.fromtimestamp(exc.reset_epoch, tz=timezone.utc).isoformat()
+                print(f"[Buffer] Rate limit hit during createPost; cooling down until {until_iso}")
+                out["ok"] = False
+                out["rate_limited_until"] = until_iso
+                return out
             except Exception as exc:
                 msg = str(exc)
                 print(f"[Buffer] WARN {prov}/{clip_name}: {msg}")
